@@ -255,8 +255,9 @@ th,td{border:1px solid #d3dce5;padding:5px 8px;text-align:left}th{background:#e8
 
   function montar(host) {
     let sid = store.get('sofia_sid') || nuevoId(); store.set('sofia_sid', sid);
-    let codigo = store.get('sofia_cod') || '';
-    let esAdmin = store.get('sofia_admin') === '1';
+    // ACCESO DESACTIVADO: el enfoque es la IA agéntica, se entra directo sin código ni roles.
+    // let codigo = store.get('sofia_cod') || '';
+    // let esAdmin = store.get('sofia_admin') === '1';
     let ocupado = false;
 
     host.innerHTML = `
@@ -265,6 +266,7 @@ th,td{border:1px solid #d3dce5;padding:5px 8px;text-align:left}th{background:#e8
     <div class="sofia-ag-title"><span class="sofia-ag-dot" aria-hidden="true"></span><strong>sofIA</strong><span class="sofia-ag-sub">Agente de órdenes de trabajo</span></div>
     <button type="button" class="sofia-ag-btn" data-a="reset">Nueva conversación</button>
   </header>
+  <!-- ACCESO DESACTIVADO: pantalla de código de acceso (se conserva como comentario)
   <div class="sofia-ag-gate" hidden>
     <strong>Acceso al agente</strong>
     <p style="margin:0;color:var(--suave);font-size:.9rem">Ingresa tu código de acceso para consultar los datos.</p>
@@ -272,13 +274,16 @@ th,td{border:1px solid #d3dce5;padding:5px 8px;text-align:left}th{background:#e8
     <p class="sofia-ag-gerr" role="alert"></p>
     <button type="button" class="sofia-ag-send" style="padding:10px 22px" data-a="entrar">Ingresar</button>
   </div>
+  -->
   <div class="sofia-ag-body">
     <div class="sofia-ag-msgs" role="log" aria-live="polite"></div>
     <div class="sofia-ag-chips"></div>
   </div>
   <form class="sofia-ag-form">
+    <!-- ROL ADMINISTRADOR DESACTIVADO: carga de archivos (se conserva como comentario)
     <input type="file" id="sofia-file-input" accept=".xlsx,.csv" hidden />
     <button type="button" id="sofia-btn-upload" title="Cargar OT desde Excel o CSV (solo administradores)" style="display:none; background:none; border:none; font-size:18px; cursor:pointer; padding:0 8px;">📎</button>
+    -->
     <textarea class="sofia-ag-in" rows="1" maxlength="1000" aria-label="Escribe tu pregunta" placeholder="Escribe tu pregunta"></textarea>
     <button class="sofia-ag-send" type="submit">Preguntar</button>
   </form>
@@ -287,7 +292,9 @@ th,td{border:1px solid #d3dce5;padding:5px 8px;text-align:left}th{background:#e8
 
     const $ = (s) => host.querySelector(s);
     const msgs = $('.sofia-ag-msgs'), chips = $('.sofia-ag-chips'), input = $('.sofia-ag-in'),
-      send = $('.sofia-ag-send[type=submit]'), gate = $('.sofia-ag-gate'), gcode = $('.sofia-ag-code'), gerr = $('.sofia-ag-gerr');
+      send = $('.sofia-ag-send[type=submit]');
+    // ACCESO DESACTIVADO:
+    // const gate = $('.sofia-ag-gate'), gcode = $('.sofia-ag-code'), gerr = $('.sofia-ag-gerr');
 
     const bajar = () => { msgs.scrollTop = msgs.scrollHeight; };
     function burbuja(tipo, html, extra) {
@@ -305,7 +312,8 @@ th,td{border:1px solid #d3dce5;padding:5px 8px;text-align:left}th{background:#e8
         chips.appendChild(b);
       });
     }
-    function pedirCodigo(msg) { gerr.textContent = msg || ''; gate.hidden = false; gcode.value = ''; gcode.focus(); }
+    // ACCESO DESACTIVADO:
+    // function pedirCodigo(msg) { gerr.textContent = msg || ''; gate.hidden = false; gcode.value = ''; gcode.focus(); }
 
     //async function validarCodigo(c) {
       //try {
@@ -314,43 +322,47 @@ th,td{border:1px solid #d3dce5;padding:5px 8px;text-align:left}th{background:#e8
       //} catch { return null; }
     //}
     
-    async function validarCodigo(c) {
-  try {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ping: true, codigo: c }) });
-    if (!r.ok) return false;
-    const data = await r.json();
-    esAdmin = Boolean(data.esAdmin);
-    store.set('sofia_admin', esAdmin ? '1' : '0');
-    const btnUp = $('#sofia-btn-upload');
-    if (btnUp) btnUp.style.display = esAdmin ? 'inline-block' : 'none';
-    return true;
-  } catch { return null; }
-}
+    // ACCESO DESACTIVADO: validación del código y del rol (se conserva como comentario)
+    // async function validarCodigo(c) {
+    // try {
+    // const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ping: true, codigo: c }) });
+    // if (!r.ok) return false;
+    // const data = await r.json();
+    // esAdmin = Boolean(data.esAdmin);
+    // store.set('sofia_admin', esAdmin ? '1' : '0');
+    // const btnUp = $('#sofia-btn-upload');
+    // if (btnUp) btnUp.style.display = esAdmin ? 'inline-block' : 'none';
+    // return true;
+    // } catch { return null; }
+    // }
 
-    async function entrar() {
-      const c = gcode.value.trim();
-      if (!c) { gerr.textContent = 'Ingresa tu código.'; return; }
-      gerr.textContent = 'Verificando…';
-      const ok = await validarCodigo(c);
-      if (ok === null) { gerr.textContent = 'No se pudo conectar. Revisa tu conexión.'; return; }
-      if (!ok) { gerr.textContent = 'Código de acceso inválido.'; return; }
-      codigo = c; store.set('sofia_cod', c); gate.hidden = true; gerr.textContent = ''; input.focus();
-    }
+    // async function entrar() {
+    // const c = gcode.value.trim();
+    // if (!c) { gerr.textContent = 'Ingresa tu código.'; return; }
+    // gerr.textContent = 'Verificando…';
+    // const ok = await validarCodigo(c);
+    // if (ok === null) { gerr.textContent = 'No se pudo conectar. Revisa tu conexión.'; return; }
+    // if (!ok) { gerr.textContent = 'Código de acceso inválido.'; return; }
+    // codigo = c; store.set('sofia_cod', c); gate.hidden = true; gerr.textContent = ''; input.focus();
+    // }
 
     async function preguntar(texto) {
       texto = String(texto || '').trim();
       if (!texto || ocupado) return;
-      if (!codigo) { pedirCodigo(); return; }
+      // ACCESO DESACTIVADO: if (!codigo) { pedirCodigo(); return; }
       ocupado = true; send.disabled = true; chips.hidden = true;
       burbuja('user', '<p>' + esc(texto) + '</p>');
       const t = burbuja('bot', '<span class="sofia-ag-typing" aria-label="sofIA está analizando"><i></i><i></i><i></i></span>');
       const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
       try {
         const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: texto, sessionId: sid, codigo }), signal: ctrl.signal });
+          // ACCESO DESACTIVADO: antes se enviaba también el código ->  body: JSON.stringify({ message: texto, sessionId: sid, codigo }),
+          body: JSON.stringify({ message: texto, sessionId: sid }), signal: ctrl.signal });
         let data = null; try { data = await r.json(); } catch { /* respuesta no JSON */ }
-        if (r.status === 401) { t.remove(); store.del('sofia_cod'); codigo = ''; pedirCodigo('Tu código ya no es válido. Ingrésalo nuevamente.'); }
-        else if (!r.ok || !data || typeof data.respuesta !== 'string') {
+        // ACCESO DESACTIVADO:
+        // if (r.status === 401) { t.remove(); store.del('sofia_cod'); codigo = ''; pedirCodigo('Tu código ya no es válido. Ingrésalo nuevamente.'); }
+        // else
+        if (!r.ok || !data || typeof data.respuesta !== 'string') {
           t.className = 'sofia-ag-m sofia-ag-bot sofia-ag-err';
           t.innerHTML = '<p>' + (data && data.error === 'timeout' ? 'La consulta tardó demasiado. Intenta nuevamente.' : 'No pude procesar tu consulta en este momento. Intenta nuevamente.') + '</p>';
         } else { t.innerHTML = md(data.respuesta); activarInforme(t, texto); }
@@ -368,40 +380,42 @@ th,td{border:1px solid #d3dce5;padding:5px 8px;text-align:left}th{background:#e8
     host.addEventListener('click', (e) => {
       const a = e.target && e.target.getAttribute && e.target.getAttribute('data-a');
       if (a === 'reset') { sid = nuevoId(); store.set('sofia_sid', sid); msgs.innerHTML = ''; chips.hidden = false; bienvenida(); }
-      if (a === 'entrar') entrar();
+      // ACCESO DESACTIVADO: if (a === 'entrar') entrar();
     });
-    gcode.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); entrar(); } });
+    // ACCESO DESACTIVADO:
+    // gcode.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); entrar(); } });
     
-    const btnUpload = $('#sofia-btn-upload');
-    const fileInput = $('#sofia-file-input');
-    if (esAdmin && btnUpload) btnUpload.style.display = 'inline-block';
+    // ROL ADMINISTRADOR DESACTIVADO: carga de archivos (se conserva como comentario)
+    // const btnUpload = $('#sofia-btn-upload');
+    // const fileInput = $('#sofia-file-input');
+    // if (esAdmin && btnUpload) btnUpload.style.display = 'inline-block';
 
-    if (btnUpload && fileInput) {
-      btnUpload.addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        burbuja('user', '<p>📎 Subiendo archivo: <b>' + esc(file.name) + '</b></p>');
-        const t = burbuja('bot', '<span class="sofia-ag-typing"><i></i><i></i><i></i></span>');
+    // if (btnUpload && fileInput) {
+    //   btnUpload.addEventListener('click', () => fileInput.click());
+    //   fileInput.addEventListener('change', async (e) => {
+    //     const file = e.target.files && e.target.files[0];
+    //     if (!file) return;
+    //     burbuja('user', '<p>📎 Subiendo archivo: <b>' + esc(file.name) + '</b></p>');
+    //     const t = burbuja('bot', '<span class="sofia-ag-typing"><i></i><i></i><i></i></span>');
 
-        const fd = new FormData();
-        fd.append('file', file);
-        fd.append('codigo', codigo);
+    //     const fd = new FormData();
+    //     fd.append('file', file);
+    //     fd.append('codigo', codigo);
 
-        try {
-          const r = await fetch('/api/cargar', { method: 'POST', body: fd });
-          const data = await r.json();
-          t.innerHTML = md(r.ok ? data.respuesta : (data.error || 'Error al cargar el archivo.'));
-        } catch {
-          t.innerHTML = '<p>Error de conexión al subir el archivo.</p>';
-        }
-        bajar();
-        fileInput.value = '';
-      });
-    }
+    //     try {
+    //       const r = await fetch('/api/cargar', { method: 'POST', body: fd });
+    //       const data = await r.json();
+    //       t.innerHTML = md(r.ok ? data.respuesta : (data.error || 'Error al cargar el archivo.'));
+    //     } catch {
+    //       t.innerHTML = '<p>Error de conexión al subir el archivo.</p>';
+    //     }
+    //     bajar();
+    //     fileInput.value = '';
+    //   });
+    // }
 
     bienvenida(); sugerencias();
-    if (!codigo) pedirCodigo();
+    // ACCESO DESACTIVADO: if (!codigo) pedirCodigo();
   }
 
   function estilos() {

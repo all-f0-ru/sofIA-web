@@ -62,7 +62,8 @@ export default function DemoConAgente() {
 
       <div role="tabpanel" id="panel-agente" aria-labelledby="pestana-agente" hidden={modo !== "agente"}>
         <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 12px" }}>
-          Agente conectado a los registros reales de mantenimiento. Requiere código de acceso.
+          Agente conectado a los registros reales de mantenimiento.
+          {/* ACCESO DESACTIVADO: antes decía «Requiere código de acceso.» */}
         </p>
         {agenteAbierto && <SofiaAgente />}
       </div>
