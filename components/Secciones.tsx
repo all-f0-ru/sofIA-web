@@ -9,7 +9,7 @@ export function Problema() {
       <div className="wrap">
         <div className="head">
           <div className="eyebrow">El problema</div>
-          <h2>Los datos existen. Las respuestas, no.</h2>
+          <h2>Tienes los datos. Te faltan las respuestas.</h2>
           <p className="lede">
             La diferencia entre lo planificado y lo ejecutado aparece en los costos, en las horas extra y en los atrasos,
             pero rara vez se sabe por qué pasó. Responderlo hoy significa cruzar el ERP con planillas y registros manuales.
