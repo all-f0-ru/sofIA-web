@@ -364,7 +364,9 @@ th,td{border:1px solid #d3dce5;padding:5px 8px;text-align:left}th{background:#e8
         // else
         if (!r.ok || !data || typeof data.respuesta !== 'string') {
           t.className = 'sofia-ag-m sofia-ag-bot sofia-ag-err';
-          t.innerHTML = '<p>' + (data && data.error === 'timeout' ? 'La consulta tardó demasiado. Intenta nuevamente.' : 'No pude procesar tu consulta en este momento. Intenta nuevamente.') + '</p>';
+          t.innerHTML = '<p>' + (data && data.error === 'timeout' ? 'La consulta tardó demasiado. Intenta nuevamente.'
+            : data && data.error === 'limite' ? 'Alcanzaste el límite de consultas por ahora. Espera un momento e intenta nuevamente.'
+            : 'No pude procesar tu consulta en este momento. Intenta nuevamente.') + '</p>';
         } else { t.innerHTML = md(data.respuesta); activarInforme(t, texto); }
       } catch (e) {
         t.className = 'sofia-ag-m sofia-ag-bot sofia-ag-err';
