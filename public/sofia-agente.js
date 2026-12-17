@@ -39,7 +39,9 @@
     material_est: 'Material estimado', material_real: 'Material real', desv_material_pct: 'Desv. material (%)',
     clasificacion_ot: 'Clasificación', clasificacion: 'Clasificación', fecha: 'Fecha', anio: 'Año', mes: 'Mes',
     actividad: 'Actividad', cargo: 'Cargo', falla: 'Falla', categoria_reprogramacion: 'Categoría de reprogramación',
-    total_ot: 'Total de OT', cantidad: 'Cantidad', ots: 'OT'
+    total_ot: 'Total de OT', cantidad: 'Cantidad', ots: 'OT',
+    cant_est: 'Cantidad estimada', cant_real: 'Cantidad real', desv_pct: 'Desviación (%)', tipo_insumo: 'Tipo de insumo',
+    insumo: 'Insumo', ubicacion: 'Ubicación', fecha_estimada: 'Fecha estimada', fecha_real: 'Fecha real'
   };
   const encabezado = (c) => {
     const k = c.replace(/[`*]/g, '').trim();
