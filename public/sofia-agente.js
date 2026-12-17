@@ -29,8 +29,27 @@
       .replace(/(^|[^*])\*(?!\s)([^*]+?)\*(?!\*)/g, '$1<em>$2</em>')
       .replace(/`([^`]+)`/g, '<code>$1</code>');
   const celdas = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
-  const esFilaTabla = (l) => /^\s*\|.*\|\s*$/.test(l);
-  const esSeparador = (l) => /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(l) && /-/.test(l);
+  // Fila de tabla: con o sin barras en los bordes (el agente a veces omite las barras exteriores).
+  const esFilaTabla = (l) => l.includes('|') && /[^|\s]/.test(l);
+  const esSeparador = (l) => /^\s*\|?[\s:|-]+\|?[\s:|-]*$/.test(l) && /-{2,}/.test(l) && l.includes('|');
+  // Encabezados legibles: los nombres de columnas de la base (nro_ot, hh_est...) no se muestran tal cual.
+  const ENCABEZADOS = {
+    nro_ot: 'N° OT', equipo: 'Equipo', estado_ot: 'Estado', estado: 'Estado',
+    hh_est: 'HH estimadas', hh_real: 'HH reales', desv_hh_pct: 'Desv. HH (%)',
+    material_est: 'Material estimado', material_real: 'Material real', desv_material_pct: 'Desv. material (%)',
+    clasificacion_ot: 'Clasificación', clasificacion: 'Clasificación', fecha: 'Fecha', anio: 'Año', mes: 'Mes',
+    actividad: 'Actividad', cargo: 'Cargo', falla: 'Falla', categoria_reprogramacion: 'Categoría de reprogramación',
+    total_ot: 'Total de OT', cantidad: 'Cantidad', ots: 'OT'
+  };
+  const encabezado = (c) => {
+    const k = c.replace(/[`*]/g, '').trim();
+    if (ENCABEZADOS[k.toLowerCase()]) return ENCABEZADOS[k.toLowerCase()];
+    if (/^[a-z0-9]+(_[a-z0-9]+)+$/.test(k)) {
+      const t = k.replace(/_pct$/, ' (%)').replace(/_est$/, ' estimado').replace(/_real$/, ' real').replace(/_/g, ' ');
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    return c;
+  };
   const esLista = (l) => /^\s*[-*]\s+/.test(l);
   const esNumerada = (l) => /^\s*\d+[.)]\s+/.test(l);
   const esTitulo = (l) => /^\s*#{1,4}\s+/.test(l);
@@ -93,7 +112,7 @@
         const cab = celdas(ln); i += 2;
         const filas = [];
         while (i < L.length && esFilaTabla(L[i])) { filas.push(celdas(L[i])); i++; }
-        out.push('<div class="sofia-ag-tw"><table><thead><tr>' + cab.map((c) => '<th>' + inline(c) + '</th>').join('') +
+        out.push('<div class="sofia-ag-tw"><table><thead><tr>' + cab.map((c) => '<th>' + inline(encabezado(c)) + '</th>').join('') +
           '</tr></thead><tbody>' + filas.map((r) => '<tr>' + r.map((c) => '<td>' + inline(c) + '</td>').join('') + '</tr>').join('') +
           '</tbody></table></div>');
         continue;
